@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+
+  @@index([email])
+
+  shoes shoes[]
+  Cart Cart[]
+}
+
+model shoes {
+  id String @id @default(uuid())
+  img String 
+  title String
+  company String
+  category String
+  color String
+  prevPrice Int
+  newPrice Int
+  reviews Int
+  starRating Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user_id String
+  owner User @relation(fields : [user_id] , references : [id])
+
+  @@index([id])
+  @@index([user_id])
+  // @@index([category])
+  // @@index([company])
+  // @@index([color])
+  // @@index([newPrice])
+
+  // @@index([category , newPrice])
+  // @@index([category , color])
+  // @@index([category , company])
+
+  Cart Cart[]
+}
+
+model Cart {
+  id String @id @default(uuid())
+
+  user_id String
+  shoe_id String
+
+  ownerUser User @relation(fields : [user_id] , references : [id])
+  ownerShoe shoes @relation(fields : [shoe_id] , references : [id])
+
+  @@index([user_id])
+  @@index([shoe_id])
+}

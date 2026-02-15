@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Types */
+label::selection{
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    background-color: transparent;
 }
+/* Types */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Search */
+.sea-c1{
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    /* border: solid black 1px; */
 }
+.sea-main1{
+
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sea-search{
+
+    font-size: 0.9rem;
+    padding: 7px;
+    width: 17vw;
+    border: none;
+    background-color: rgb(0, 0, 0 , 0.07);
+    outline: none;
+}
+.sea-left1{
+
+    margin-left: 4.25vw;
+    /* margin-left: 17vw; */
+}
+.sea-right1{
+
+    margin-right: 3vw;
+    display: flex;
+    gap: 25px;
+}
+/* Search */
+
+
+/* Navigation */
+.nav-c2{
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+}
+.nav-main2{
+
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    padding-left: 5%;
+}
+.nav-forNav{
+
+    display: flex;
+    gap: 7px;
+}
+/* .nav-forNav button{
+
+    font-size: 0.9rem;
+    padding: 7px 15px 7px 15px;
+    border-radius: 5px;
+    border: 1px solid rgb(0 , 0 , 0 , 0.1);
+    color: rgb(0 , 0 , 0 , 0.7);
+    background-color:rgb(0 , 0 , 0 , 0.1);
+} */
+/* Navigation */
+
+
+/* parentProject */
+.app-container{
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+}
+.app-left{
+
+    width: 15vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    border-right: 2px solid rgb(0, 0, 0 , 0.1);
+}
+.app-right{
+
+    width: 85vw;
+    margin-left: 14vw;
+}
+.app-top{
+
+    width: 85vw;
+    height: 8vh;
+}
+.app-mid{
+
+    width: 85vw;
+    height: 15vh; 
+}
+.app-bottom{
+
+    min-height: 77vh;
+    padding: 5vh 5vw 5vh 5vw ;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+.app-box{
+
+    width: 13.43vw;
+    height: 40vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid rgb(0, 0, 0 , 0.1);
+}
+/* parentProject */
+
